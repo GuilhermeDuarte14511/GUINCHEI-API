@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Guinchei.Api/Guinchei.Api.csproj" />
+    <Project Path="src/Guinchei.Application/Guinchei.Application.csproj" />
+    <Project Path="src/Guinchei.Domain/Guinchei.Domain.csproj" />
+    <Project Path="src/Guinchei.Infrastructure/Guinchei.Infrastructure.csproj" />
+    <Project Path="src/Guinchei.Worker/Guinchei.Worker.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Guinchei.Application.Tests/Guinchei.Application.Tests.csproj" />
+    <Project Path="tests/Guinchei.Domain.Tests/Guinchei.Domain.Tests.csproj" />
+    <Project Path="tests/Guinchei.Integration.Tests/Guinchei.Integration.Tests.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,85 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: postgis/postgis:15-3.4
+    container_name: guinchei-postgres
+    environment:
+      POSTGRES_DB: guinchei
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d guinchei"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    volumes:
+      - guinchei-postgres-data:/var/lib/postgresql/data
+
+  api:
+    build:
+      context: .
+      dockerfile: src/Guinchei.Api/Dockerfile
+    container_name: guinchei-api
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_URLS: http://+:8080
+      ConnectionStrings__DefaultConnection: Host=postgres;Port=5432;Database=guinchei;Username=postgres;Password=postgres
+      Jwt__Issuer: Guinchei.Api
+      Jwt__Audience: Guinchei.Clients
+      Jwt__SecretKey: GUINCHEI_SUPER_SECRET_KEY_CHANGE_IN_PRODUCTION_2026
+      Jwt__ExpirationMinutes: 180
+      Dispatch__CandidateLimit: 10
+      Dispatch__AwaitingAcceptTimeoutSeconds: 30
+      Dispatch__MaxRideAwaitingSeconds: 900
+      Dispatch__AttemptTimeoutBackoffMultiplier: 1.4
+      Dispatch__WorkerBatchSize: 100
+      Dispatch__MaxAttempts: 3
+      Dispatch__AttemptRadiiMeters__0: 5000
+      Dispatch__AttemptRadiiMeters__1: 8000
+      Dispatch__AttemptRadiiMeters__2: 12000
+      Dispatch__WorkerPollSeconds: 5
+      Notifications__UseMock: true
+      Notifications__Fcm__Enabled: false
+      Notifications__Fcm__Endpoint: https://fcm.googleapis.com/fcm/send
+      Notifications__Fcm__ServerKey: ""
+      Notifications__Fcm__ProjectId: ""
+      Notifications__Fcm__ServiceAccountJsonPath: ""
+    ports:
+      - "8080:8080"
+
+  worker:
+    build:
+      context: .
+      dockerfile: src/Guinchei.Worker/Dockerfile
+    container_name: guinchei-worker
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DOTNET_ENVIRONMENT: Production
+      ConnectionStrings__DefaultConnection: Host=postgres;Port=5432;Database=guinchei;Username=postgres;Password=postgres
+      Dispatch__CandidateLimit: 10
+      Dispatch__AwaitingAcceptTimeoutSeconds: 30
+      Dispatch__MaxRideAwaitingSeconds: 900
+      Dispatch__AttemptTimeoutBackoffMultiplier: 1.4
+      Dispatch__WorkerBatchSize: 100
+      Dispatch__MaxAttempts: 3
+      Dispatch__AttemptRadiiMeters__0: 5000
+      Dispatch__AttemptRadiiMeters__1: 8000
+      Dispatch__AttemptRadiiMeters__2: 12000
+      Dispatch__WorkerPollSeconds: 5
+      Notifications__UseMock: true
+      Notifications__Fcm__Enabled: false
+      Notifications__Fcm__Endpoint: https://fcm.googleapis.com/fcm/send
+      Notifications__Fcm__ServerKey: ""
+      Notifications__Fcm__ProjectId: ""
+      Notifications__Fcm__ServiceAccountJsonPath: ""
+
+volumes:
+  guinchei-postgres-data:

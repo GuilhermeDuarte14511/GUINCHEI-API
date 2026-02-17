@@ -1,0 +1,15 @@
+D:\Projetos\.NET\GUINCHEI API\src\Guinchei.Application\bin\Debug\net8.0\Guinchei.Application.deps.json
+D:\Projetos\.NET\GUINCHEI API\src\Guinchei.Application\bin\Debug\net8.0\Guinchei.Application.dll
+D:\Projetos\.NET\GUINCHEI API\src\Guinchei.Application\bin\Debug\net8.0\Guinchei.Application.pdb
+D:\Projetos\.NET\GUINCHEI API\src\Guinchei.Application\bin\Debug\net8.0\Guinchei.Domain.dll
+D:\Projetos\.NET\GUINCHEI API\src\Guinchei.Application\bin\Debug\net8.0\Guinchei.Domain.pdb
+D:\Projetos\.NET\GUINCHEI API\src\Guinchei.Application\obj\Debug\net8.0\Guinchei.Application.csproj.AssemblyReference.cache
+D:\Projetos\.NET\GUINCHEI API\src\Guinchei.Application\obj\Debug\net8.0\Guinchei.Application.GeneratedMSBuildEditorConfig.editorconfig
+D:\Projetos\.NET\GUINCHEI API\src\Guinchei.Application\obj\Debug\net8.0\Guinchei.Application.AssemblyInfoInputs.cache
+D:\Projetos\.NET\GUINCHEI API\src\Guinchei.Application\obj\Debug\net8.0\Guinchei.Application.AssemblyInfo.cs
+D:\Projetos\.NET\GUINCHEI API\src\Guinchei.Application\obj\Debug\net8.0\Guinchei.Application.csproj.CoreCompileInputs.cache
+D:\Projetos\.NET\GUINCHEI API\src\Guinchei.Application\obj\Debug\net8.0\Guinchei.69EAE46B.Up2Date
+D:\Projetos\.NET\GUINCHEI API\src\Guinchei.Application\obj\Debug\net8.0\Guinchei.Application.dll
+D:\Projetos\.NET\GUINCHEI API\src\Guinchei.Application\obj\Debug\net8.0\refint\Guinchei.Application.dll
+D:\Projetos\.NET\GUINCHEI API\src\Guinchei.Application\obj\Debug\net8.0\Guinchei.Application.pdb
+D:\Projetos\.NET\GUINCHEI API\src\Guinchei.Application\obj\Debug\net8.0\ref\Guinchei.Application.dll
